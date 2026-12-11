@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Prime fields and proper finite extensions both fall in scope, including the three element field discussed in Remark Four point Three.",
+      "clause": "odd-prime-power",
+      "conclusion": "The cardinality of the same field is the integer on the lower bound side of the proposed inequality.",
+      "definitions": "The cardinality of a field of characteristic an odd prime is a positive power of that prime. Every odd prime power occurs as a finite field size.",
+      "dependencies": "Finiteness supplies the finite cardinality used in the bound. The matrices come from finite group and projective line index sets.",
+      "hypotheses": "The odd characteristic implication selects exactly the family in Section Two. The conditions on the adjacency matrix are two additional implications.",
+      "nonvacuity": "The field of seven elements from Table One exhibits an admissible parameter with a singular non-diagonalizable adjacency matrix.",
+      "quantifiers": "The outer quantification runs over every finite field whose characteristic is odd, covering each odd prime power.",
+      "scope_and_credit": "Razafimahatratra fixes this family in Section Two and refers to it in Question Four point Two. The residue and numerical window restrict the computational lemma.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The center quotient and transvection are defined at the smallest odd field and for proper finite extensions.",
+      "clause": "group-and-unipotent",
+      "conclusion": "Taking the quotient image gives the same element whose conjugates index the connection set.",
+      "definitions": "The projective special linear group is the special linear group modulo its center. The transvection has diagonal entries one and a single extra one in the upper right.",
+      "dependencies": "The group notation and quotient map use the same central subgroup. The natural group action on projective lines is defined because scalar lifts fix each line.",
+      "hypotheses": "Odd characteristic identifies the center of the special linear group with the two scalar signs in the manuscript.",
+      "nonvacuity": "The lift has order the characteristic, and its image has the same order since a nonidentity unipotent power is nonscalar.",
+      "quantifiers": "The group and the distinguished element are fixed by the chosen field at every admissible parameter.",
+      "scope_and_credit": "These are the group and element in Section Two and its first displayed equation of the original article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In characteristic three all three forms can coincide for a given conjugate and the set records that pair once.",
+      "clause": "connection-set",
+      "conclusion": "The disjunction defines set membership, which gives each element a single contribution in the reduced matrix sum.",
+      "definitions": "The three pair forms match the source. The inverse of the square is the inverse second power used in the third form.",
+      "dependencies": "Conjugacy and powers are taken after passing to the projective group. The group law on the pair is componentwise.",
+      "hypotheses": "All three forms use the same conjugacy restriction. The formulas therefore select the connection set for the prescribed graph.",
+      "nonvacuity": "The distinguished element itself is a conjugate, giving a member by the first form. Its odd prime order gives a nonidentity first coordinate there.",
+      "quantifiers": "Membership ranges over one potential connection element and a conjugate of the distinguished element in the projective special linear group.",
+      "scope_and_credit": "The alternative expression in Section Two gives these three families as one set and fixes the membership convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The direction stays the same for all parameters. Identity is absent from the connection set, so the diagonal entries vanish.",
+      "clause": "adjacency-matrix",
+      "conclusion": "This matrix is the full adjacency matrix to which the diagonalizability and zero eigenvalue premises apply.",
+      "definitions": "The first index is the arc source, and the second is the arc target. Membership of the target times the inverse source gives the entry one.",
+      "dependencies": "The group product, set membership and complex zero and one determine every entry. A finite indexing instance permits matrix products.",
+      "hypotheses": "The arc convention uses the product in that order. In the absence of an arc the complex entry is zero.",
+      "nonvacuity": "Applying a connection element on the left to a vertex yields an outgoing arc and hence an entry equal to one.",
+      "quantifiers": "Both matrix indices range over the full product of the two copies of the projective special linear group.",
+      "scope_and_credit": "Section One defines outgoing adjacency. The proof of Proposition Two point Three explicitly gives the same ordered arc test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An arbitrary diagonal is permitted, including one with diagonal entries equal to zero. A diagonalizable parameter satisfies the implication automatically.",
+      "clause": "non-diagonalizable",
+      "conclusion": "This premise gates the proposed bound together with the zero eigenvalue condition for the same adjacency matrix.",
+      "definitions": "A unit in the square matrix ring is an invertible matrix. The off diagonal entries of the second matrix vanish.",
+      "dependencies": "The complex field and finite vertex indexing provide the square matrix ring and ordinary matrix multiplication used in the criterion.",
+      "hypotheses": "The product equation is the source diagonalization criterion, and denial of such a pair is the first premise of the target.",
+      "nonvacuity": "The paper establishes failure of diagonalizability for the field of seven elements by the positive rank drop in the reduced representation.",
+      "quantifiers": "The negation is over a joint choice of two complex matrices on the entire vertex set, with a test on every pair of distinct indices.",
+      "scope_and_credit": "Section One gives this criterion explicitly and the first phrase of Question Four point Two invokes its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is a nonzero vector even when the kernel is larger than one dimensional or the eigenvalue has several Jordan blocks.",
+      "clause": "zero-eigenvalue",
+      "conclusion": "A nonzero vector in the kernel records existence of the eigenvalue and leaves the rank of the reduced matrix to the conclusion.",
+      "definitions": "Multiplication of the adjacency matrix by the vector is the linear map used to define a zero eigenvector.",
+      "dependencies": "The vector uses the same complex coefficients, finite vertices and outgoing adjacency matrix as the diagonalization criterion.",
+      "hypotheses": "The phrase If so in the second sentence carries forward the affirmative zero eigenvalue condition as the second premise.",
+      "nonvacuity": "Computational Lemma Three point One and the fixed upstream Lean theorem supply singularity in their respective ranges, including the seven element field.",
+      "quantifiers": "The existential ranges over the complex column vectors on the full vertex set and requires a vector distinct from zero.",
+      "scope_and_credit": "The original question separates existence of a zero eigenvalue from the subsequent two clauses. The fixed Trureturing theorem answers the first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident contributions from different elements add in the same entry. A connection element present in more than one family still contributes once.",
+      "clause": "reduced-matrix",
+      "conclusion": "The matrix entry is the corresponding sum of tensor products of permutation matrices. The conclusion takes its complex rank and the rank of its square.",
+      "definitions": "The projectivization of a two dimensional field vector space represents the lines of that space. A group pair acts separately on the two input lines.",
+      "dependencies": "The projective action, finite index sets and finite sums are Mathlib constructions. The center acts trivially on lines, so the projective action descends.",
+      "hypotheses": "The sum includes a unit contribution exactly when the pair belongs to the connection set and its action takes the column pair to the row pair.",
+      "nonvacuity": "The natural action is on a finite nonempty set, so there are column basis vectors and each connection element sends each of them to a basis vector.",
+      "quantifiers": "For every row and column indexed by projective line pairs the sum runs over the finite group of connection candidates.",
+      "scope_and_credit": "Section Three names this reduced matrix through the natural permutation representation on the projective line and its tensor square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank of the square is at most the rank of the matrix by composition, so the two forms also agree under natural number subtraction.",
+      "clause": "rank-bound",
+      "conclusion": "The lower bound on the rank drop is equivalent to adding the rank of the square to the field size and comparing the sum to the original rank.",
+      "definitions": "The first rank is that of the reduced complex matrix. The second rank is that of its square by matrix multiplication.",
+      "dependencies": "The paper identifies the rank difference with the number of zero Jordan blocks of size at least two. The Lean comparison uses natural valued complex matrix rank.",
+      "hypotheses": "The zero eigenvalue and non-diagonalizability are assumptions on the full adjacency matrix in the original Question Four point Two.",
+      "nonvacuity": "Table One at the field size seven gives ranks forty two and thirty five, so the lower bound is attained there with both premises satisfied.",
+      "quantifiers": "For every field in scope, the bound is conditional on the two adjacency matrix premises at that field.",
+      "scope_and_credit": "The original author poses this quantitative clause separately. Computational Lemma Three point Two covers the stated finite window in the specified residue class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d262f83d9988b522bfdf32f208aadf422ef8ddde74f67a0f2a5385cfbc4076c0",
+  "repository": "lean4human/L4H-20261211-153611-2309-RazafimahatratraReducedMatrixRankDifference",
+  "reviewer_operation": "site-review-ig76yPT52inYmN5TMc7xQuU-WJrIpYu44BStNa1qG-w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final clause of Question Four point Two is a separately stated quantitative question. Its opening condition is failure of diagonalizability and If so adds existence of the zero eigenvalue. The adjacent qualitative detection clause is joined to the rank question as a separate interrogative. The clause evidence accounts for the Section Two family, the adjacency and reduction conventions, both premises, the field size, and the exact direction of the rank comparison. Computational Lemma Three point Two establishes the inequality in its finite window with the specified residue. The fixed Trureturing result supplies a nonzero kernel vector for the full adjacency matrix, addressing the first sentence of the question.",
+  "source_digest": "d61ebb622dff39c3f22a64e1ce035395539dacead372b67a7ad3a3902fe46da2",
+  "target_id": "proposition"
+}
