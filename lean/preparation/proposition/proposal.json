@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $q=p^k$ with $p$ an odd prime and $k\\ge 1$",
+      "id": "odd-prime-power",
+      "lean_fragment": "  ∀ (F : Type) [Field F] [Finite F], Odd (ringChar F) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $G_q=\\operatorname{PSL}_2(\\mathbb F_q)=\\operatorname{SL}_2(\\mathbb F_q)/\\{\\pm I\\}$. Let $h$ be the projective class of $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$.",
+      "id": "group-and-unipotent",
+      "lean_fragment": "    let G := PSL(2, F)\n    let V := G × G\n    let X := ℙ F (Fin 2 → F)\n    let Y := X × X\n    letI : Fintype V := Fintype.ofFinite V\n    letI : Fintype Y := Fintype.ofFinite Y\n    let h : G :=\n      (QuotientGroup.mk' (Subgroup.center (SL(2, F))))\n        (Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : F))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC_q=\\{(x,x^{-1}),(x,x^2),(x^{-2},x^{-1}) : x\\text{ is conjugate to }h\\text{ in }G_q\\}.\n$$\nThis is a set, so an element contributes once even if it occurs in several families.",
+      "id": "connection-set",
+      "lean_fragment": "    let C : Set V :=\n      {c | ∃ x : G, IsConj h x ∧\n        (c = (x, x⁻¹) ∨ c = (x, x ^ 2) ∨ c = ((x ^ 2)⁻¹, x⁻¹))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set of $\\Gamma_q$ is $G_q\\times G_q$, with an arc from $u$ to $v$ exactly when $vu^{-1}\\in C_q$. The entry $A_q(u,v)$ is $1$ for an arc and $0$ otherwise.",
+      "id": "adjacency-matrix",
+      "lean_fragment": "    let A : Matrix V V ℂ := fun u v => if v * u⁻¹ ∈ C then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Diagonalizability means that $A_qP=PD$ for an invertible complex matrix $P$ and a diagonal complex matrix $D$.",
+      "id": "non-diagonalizable",
+      "lean_fragment": "    (¬ ∃ P D : Matrix V V ℂ,\n      IsUnit P ∧ (∀ i j : V, i ≠ j → D i j = 0) ∧ A * P = P * D) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zero eigenvalue condition means there is a nonzero complex vector $f$ with $A_q f=0$.",
+      "id": "zero-eigenvalue",
+      "lean_fragment": "    (∃ f : V → ℂ, f ≠ 0 ∧ A.mulVec f = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_q=\\mathbb P^1(\\mathbb F_q)$ be the set of one-dimensional subspaces of $\\mathbb F_q^2$. Let $\\Phi$ be the permutation representation induced by the natural projective action of $G_q$ on $X_q$. With the convention that the basis vector at $s\\in X_q$ is sent to the basis vector at $g\\cdot s$ by $\\Phi(g)$, the matrix on $X_q\\times X_q$ is\n$$\nB_q=(\\Phi\\otimes\\Phi)(C_q)=\\sum_{(g,h')\\in C_q}\\Phi(g)\\otimes\\Phi(h').\n$$\nIn particular, its row $y$ and column $z$ entry counts the elements $(g,h')\\in C_q$ with $(g\\cdot z_1,h'\\cdot z_2)=y$. Ranks are taken over $\\mathbb C$, and $B_q^2$ denotes the matrix product.",
+      "id": "reduced-matrix",
+      "lean_fragment": "    let X := ℙ F (Fin 2 → F)\n    let Y := X × X\n    letI : Fintype V := Fintype.ofFinite V\n    letI : Fintype Y := Fintype.ofFinite Y\n    let h : G :=\n      (QuotientGroup.mk' (Subgroup.center (SL(2, F))))\n        (Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : F))\n    let C : Set V :=\n      {c | ∃ x : G, IsConj h x ∧\n        (c = (x, x⁻¹) ∨ c = (x, x ^ 2) ∨ c = ((x ^ 2)⁻¹, x⁻¹))}\n    let A : Matrix V V ℂ := fun u v => if v * u⁻¹ ∈ C then 1 else 0\n    let B : Matrix Y Y ℂ := fun y z =>\n      ∑ c : V, if c ∈ C ∧ ((c.1 • z.1, c.2 • z.2) : Y) = y then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd prime power $q$, suppose that the complex adjacency matrix $A_q$ of the Cayley digraph $\\Gamma_q$ defined below is not diagonalizable and has $0$ as an eigenvalue. Must its reduced permutation matrix sum $B_q$ satisfy\n$$\n\\operatorname{rank}_{\\mathbb C}(B_q)-\\operatorname{rank}_{\\mathbb C}(B_q^2)\\ge q?\n$$",
+      "id": "rank-bound",
+      "lean_fragment": "    Nat.card F + (B * B).rank ≤ B.rank",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-469aa0febaec0f4e2f227700f7bd72d58faa9c62",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the graph and its two complex matrices for every finite field of odd characteristic. It records the stated lower bound under the assumptions that the adjacency matrix is not diagonalizable and has eigenvalue zero.",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra asked for this rank bound in the final clause of Question Four point Two and established it in the finite range documented in Computational Lemma Three point Two and Table One.",
+      "motivation": "The rank drop on squaring the reduced matrix counts the Jordan blocks of size at least two at zero. A lower bound by the field size would quantify how much failure of diagonalizability is detected by the projective line permutation representation.",
+      "statement": "For every odd prime power $q$, suppose that the complex adjacency matrix $A_q$ of the Cayley digraph $\\Gamma_q$ defined below is not diagonalizable and has $0$ as an eigenvalue. Must its reduced permutation matrix sum $B_q$ satisfy\n$$\n\\operatorname{rank}_{\\mathbb C}(B_q)-\\operatorname{rank}_{\\mathbb C}(B_q^2)\\ge q?\n$$",
+      "title": "Razafimahatratra’s question on the rank difference of the reduced matrix"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个奇特征有限域固定原文的凯莱有向图及其两个复矩阵，并在邻接矩阵不可对角化且有零特征值的条件下陈述该秩差下界。",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra 在问题四点二的末分句提出这一秩差下界，并在计算引理三点二与表一记录的有限范围内验证了该下界。",
+      "motivation": "约化矩阵平方前后的秩差等于零特征值处大小至少为二的若尔当块数。用有限域的阶作下界，可以量化射影直线置换表示检出的不可对角化程度。",
+      "statement": "对每个奇素数幂 $q$，设下文定义的凯莱有向图 $\\Gamma_q$ 的复邻接矩阵 $A_q$ 不可对角化，且 $0$ 是 $A_q$ 的特征值。问其约化置换矩阵之和 $B_q$ 是否总满足\n$$\n\\operatorname{rank}_{\\mathbb C}(B_q)-\\operatorname{rank}_{\\mathbb C}(B_q^2)\\ge q?\n$$",
+      "title": "Razafimahatratra 关于约化矩阵秩差的提问"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-153611-2309-RazafimahatratraReducedMatrixRankDifference",
+  "review_scope": {
+    "boundary_cases": "The parameter includes the field of three elements even though the article notes that its graph is imprimitive. The conditions apply as implications, so the formula imposes the bound only at parameters satisfying both premises.",
+    "correspondence": {
+      "conclusion": "The field cardinality plus the complex rank of the square of the reduced matrix is at most the complex rank of the reduced matrix. This is the proposed rank difference inequality.",
+      "correspondence": "The finite set predicate counts each connection element once. Its action on each column basis pair gives the output row pair counted by the reduced matrix entry. Matrix multiplication gives the square, and the additive form expresses the same lower bound on the rank drop.",
+      "definitions": "Sections One through Three fix the outgoing adjacency convention, the central quotient and unipotent element, the three families of connection elements, and the natural projective line permutation representation used to form the reduced matrix.",
+      "hypotheses": "The two premises are failure of complex diagonalizability of the adjacency matrix and existence of a nonzero complex column vector killed by it. The earlier qualitative detection clause is a parallel question.",
+      "reviewer": "site-review-ig76yPT52inYmN5TMc7xQuU-WJrIpYu44BStNa1qG-w",
+      "scope": "The target covers the Section Two family throughout odd characteristic, including prime powers with exponent greater than one. The finite computation applies to its specified range, while Question Four point Two asks for the general conditional bound.",
+      "source_statement": "The final clause of Question Four point Two asks whether the rank of the reduced matrix minus the rank of its square is at least the field size. The phrase If so carries forward the zero eigenvalue condition from the first sentence."
+    },
+    "dependencies": "The target uses Mathlib for finite fields, the projective special linear group and its action, finite sums, complex matrices and rank. The external declaration for the preceding subquestion establishes the zero eigenvalue premise. The general rank bound remains open in the fixed evidence.",
+    "domains": "The field ranges over finite fields of odd characteristic. The original vertices are pairs in the projective special linear group and the reduced indices are pairs of one dimensional subspaces. Both matrix ranks are over the complex numbers.",
+    "nonvacuity": "The article gives singularity and a positive rank drop in the reduced matrix at the field size seven. Its reduction transfers singularity and failure of diagonalizability to the full adjacency matrix, so the two premises can hold together.",
+    "preparer": "site-publication-469aa0febaec0f4e2f227700f7bd72d58faa9c62",
+    "reviewer": "site-review-ig76yPT52inYmN5TMc7xQuU-WJrIpYu44BStNa1qG-w",
+    "source_sha256": "d61ebb622dff39c3f22a64e1ce035395539dacead372b67a7ad3a3902fe46da2",
+    "target_digest": "a8647890a810d2d71775085e13c62012c454c684f2a08a6de43190456dcbbb79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andriaherimanana Sarobidy Razafimahatratra"
+    ],
+    "locator": "Section Four, Question Four point Two, the rank difference clause at the end of the second sentence",
+    "path": "README.md",
+    "prior_credit": "Razafimahatratra posed the question and established the bound for the finite range of odd prime powers reported in Computational Lemma Three point Two and Table One.",
+    "revision": "469aa0febaec0f4e2f227700f7bd72d58faa9c62",
+    "sha256": "d61ebb622dff39c3f22a64e1ce035395539dacead372b67a7ad3a3902fe46da2"
+  },
+  "source_digest": "d61ebb622dff39c3f22a64e1ce035395539dacead372b67a7ad3a3902fe46da2",
+  "sources": {
+    "README.md": {
+      "sha256": "d61ebb622dff39c3f22a64e1ce035395539dacead372b67a7ad3a3902fe46da2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  open scoped BigOperators MatrixGroups LinearAlgebra.Projectivization in\n  open Classical in\n  ∀ (F : Type) [Field F] [Finite F], Odd (ringChar F) →\n    let G := PSL(2, F)\n    let V := G × G\n    let X := ℙ F (Fin 2 → F)\n    let Y := X × X\n    letI : Fintype V := Fintype.ofFinite V\n    letI : Fintype Y := Fintype.ofFinite Y\n    let h : G :=\n      (QuotientGroup.mk' (Subgroup.center (SL(2, F))))\n        (Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : F))\n    let C : Set V :=\n      {c | ∃ x : G, IsConj h x ∧\n        (c = (x, x⁻¹) ∨ c = (x, x ^ 2) ∨ c = ((x ^ 2)⁻¹, x⁻¹))}\n    let A : Matrix V V ℂ := fun u v => if v * u⁻¹ ∈ C then 1 else 0\n    let B : Matrix Y Y ℂ := fun y z =>\n      ∑ c : V, if c ∈ C ∧ ((c.1 • z.1, c.2 • z.2) : Y) = y then 1 else 0\n    (¬ ∃ P D : Matrix V V ℂ,\n      IsUnit P ∧ (∀ i j : V, i ≠ j → D i j = 0) ∧ A * P = P * D) →\n    (∃ f : V → ℂ, f ≠ 0 ∧ A.mulVec f = 0) →\n    Nat.card F + (B * B).rank ≤ B.rank\n",
+    "state": "preparing",
+    "target_digest": "a8647890a810d2d71775085e13c62012c454c684f2a08a6de43190456dcbbb79"
+  },
+  "target_id": "proposition"
+}
