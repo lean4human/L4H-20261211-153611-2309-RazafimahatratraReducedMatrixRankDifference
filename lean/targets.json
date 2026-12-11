@@ -24,6 +24,30 @@
           "value": "该秩差计数零特征值处大小至少为二的若尔当块。一般下界将量化通过射影直线置换表示即可检出的不可对角化现象。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameter includes the field of three elements even though the article notes that its graph is imprimitive. The conditions apply as implications, so the formula imposes the bound only at parameters satisfying both premises.",
+        "correspondence": {
+          "conclusion": "The field cardinality plus the complex rank of the square of the reduced matrix is at most the complex rank of the reduced matrix. This is the proposed rank difference inequality.",
+          "correspondence": "The finite set predicate counts each connection element once. Its action on each column basis pair gives the output row pair counted by the reduced matrix entry. Matrix multiplication gives the square, and the additive form expresses the same lower bound on the rank drop.",
+          "definitions": "Sections One through Three fix the outgoing adjacency convention, the central quotient and unipotent element, the three families of connection elements, and the natural projective line permutation representation used to form the reduced matrix.",
+          "hypotheses": "The two premises are failure of complex diagonalizability of the adjacency matrix and existence of a nonzero complex column vector killed by it. The earlier qualitative detection clause is a parallel question.",
+          "reviewer": "site-review-ig76yPT52inYmN5TMc7xQuU-WJrIpYu44BStNa1qG-w",
+          "scope": "The target covers the Section Two family throughout odd characteristic, including prime powers with exponent greater than one. The finite computation applies to its specified range, while Question Four point Two asks for the general conditional bound.",
+          "source_statement": "The final clause of Question Four point Two asks whether the rank of the reduced matrix minus the rank of its square is at least the field size. The phrase If so carries forward the zero eigenvalue condition from the first sentence."
+        },
+        "dependencies": "The target uses Mathlib for finite fields, the projective special linear group and its action, finite sums, complex matrices and rank. The external declaration for the preceding subquestion establishes the zero eigenvalue premise. The general rank bound remains open in the fixed evidence.",
+        "domains": "The field ranges over finite fields of odd characteristic. The original vertices are pairs in the projective special linear group and the reduced indices are pairs of one dimensional subspaces. Both matrix ranks are over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "3564f722524192151cf9843f54ef55a92d81791722c2c8b72d7800bc6160f14b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d262f83d9988b522bfdf32f208aadf422ef8ddde74f67a0f2a5385cfbc4076c0"
+        },
+        "nonvacuity": "The article gives singularity and a positive rank drop in the reduced matrix at the field size seven. Its reduction transfers singularity and failure of diagonalizability to the full adjacency matrix, so the two premises can hold together.",
+        "preparer": "site-publication-469aa0febaec0f4e2f227700f7bd72d58faa9c62",
+        "reviewer": "site-review-ig76yPT52inYmN5TMc7xQuU-WJrIpYu44BStNa1qG-w",
+        "source_sha256": "d61ebb622dff39c3f22a64e1ce035395539dacead372b67a7ad3a3902fe46da2",
+        "target_digest": "a8647890a810d2d71775085e13c62012c454c684f2a08a6de43190456dcbbb79"
+      },
       "source": {
         "authors": [
           "Andriaherimanana Sarobidy Razafimahatratra"
@@ -34,7 +58,7 @@
         "revision": "469aa0febaec0f4e2f227700f7bd72d58faa9c62",
         "sha256": "d61ebb622dff39c3f22a64e1ce035395539dacead372b67a7ad3a3902fe46da2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8647890a810d2d71775085e13c62012c454c684f2a08a6de43190456dcbbb79"
     }
   }
