@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-153611-2309-RazafimahatratraReducedMatrixRankDifference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd prime power $q$, suppose that the complex adjacency matrix $A_q$ of the Cayley digraph $\\Gamma_q$ defined below is not diagonalizable and has $0$ as an eigenvalue. Must its reduced permutation matrix sum $B_q$ satisfy\n$$\n\\operatorname{rank}_{\\mathbb C}(B_q)-\\operatorname{rank}_{\\mathbb C}(B_q^2)\\ge q?\n$$",
+          "title": "Razafimahatratra’s question on the rank difference of the reduced matrix",
+          "value": "The rank difference counts the Jordan blocks at the zero eigenvalue whose size is at least two. A general lower bound would quantify how much failure of diagonalizability is already visible in the projective line representation."
+        },
+        "zh": {
+          "statement": "对每个奇素数幂 $q$，设下文定义的凯莱有向图 $\\Gamma_q$ 的复邻接矩阵 $A_q$ 不可对角化，且 $0$ 是 $A_q$ 的特征值。问其约化置换矩阵之和 $B_q$ 是否总满足\n$$\n\\operatorname{rank}_{\\mathbb C}(B_q)-\\operatorname{rank}_{\\mathbb C}(B_q^2)\\ge q?\n$$",
+          "title": "Razafimahatratra 关于约化矩阵秩差的提问",
+          "value": "该秩差计数零特征值处大小至少为二的若尔当块。一般下界将量化通过射影直线置换表示即可检出的不可对角化现象。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andriaherimanana Sarobidy Razafimahatratra"
+        ],
+        "locator": "Section Four, Question Four point Two, the rank difference clause at the end of the second sentence",
+        "path": "README.md",
+        "prior_credit": "Razafimahatratra posed the question and established the bound for the finite range of odd prime powers reported in Computational Lemma Three point Two and Table One.",
+        "revision": "469aa0febaec0f4e2f227700f7bd72d58faa9c62",
+        "sha256": "d61ebb622dff39c3f22a64e1ce035395539dacead372b67a7ad3a3902fe46da2"
+      },
+      "state": "preparing",
+      "target_digest": "a8647890a810d2d71775085e13c62012c454c684f2a08a6de43190456dcbbb79"
+    }
+  }
 }
